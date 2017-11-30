@@ -1,5 +1,3 @@
-(en cours de construction)
-
 Lorsque j'ai partagé mon travail avec la communauté, je ne m'attendais pas à avoir grand monde qui s'y intéresserait... Mais [Univers Freebox](http://www.universfreebox.com/article/41705/Controler-votre-Freebox-grace-a-Google-Assistant-c-est-desormais-possible) en a parlé, puis ça a été relié sur Twitter et ailleurs... Générant de nombreux utilisateurs en quelques jours !
 
 Du coup, avec l'arrivée de nouveaux contributeurs de plugins, il fallait trouver une solution pour fournir un programme plus modulable et collaboratif.
