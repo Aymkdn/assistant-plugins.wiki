@@ -7,3 +7,5 @@ Je vous annonce donc la version 2.0 de `assistant-plugins` qui se dote ainsi [d'
 Si vous avez déjà installé la précédente version, il vous faudra commencer à partir de l'étape 4 afin d'installer cette toute nouvelle version non compatible avec l'ancienne... Et bien lire les instructions !
 
 Si vous avez un problème, merci d'ouvrir [un issue](https://github.com/Aymkdn/assistant-plugins/issues).
+
+Je suis également ouvert à toute proposition d'amélioration du système (qui est basé sur des modules NPM).
