@@ -57,3 +57,10 @@ Alors cela signifie que ton `pushbullet_token` dans le fichier `configuration.js
 ### 5) Puis-je installer le programme sur mon téléphone Android ?
 
 En théorie ça devrait être possible. Par contre ça ne serait pas simple à installer et peut avoir un impact négatif sur ta batterie... Si tu veux quand même tenter, tu peux regarder ce [*thread*](https://stackoverflow.com/questions/36632649/running-node-js-on-android) sur comment installer Node sur Android, puis tu devras te débrouiller tout seul !
+
+### 6) J'ai un Synology et le programme ne se relance pas au démarrage
+
+Pour les Syno, il semble qu'il faille bidouiller un peu plus pour que le programme se relance au démarrage. Voir quelques liens : 
+* https://www.google.fr/search?q=Synology+startup+node+script
+* https://developer.synology.com/developer-guide/integrate_dsm/run_with_system_boot.html
+* https://github.com/Aymkdn/assistant-plugins/issues/49
