@@ -1,4 +1,5 @@
-Ça ne marche pas ? Alors, voici les problèmes les plus courants.
+Le programme ne fonctionne pas ? Alors, voici les problèmes les plus courants.   
+Et si malgré tout tu ne trouves pas la réponse, tu peux [ouvrir un issue](https://github.com/Aymkdn/assistant-plugins/issues).
 
 ### 1) J'ai tout bien installé, mais ça ne fonctionne pas...
 
