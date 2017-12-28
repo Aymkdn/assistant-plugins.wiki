@@ -22,6 +22,8 @@ Dans ce second cas, il est probable que la connexion entre IFTTT et Pushbullet s
 
 Si l'applet fonctionne correctement, et que tu vois bien les messages dans le canal IFTTT de Pushbullet, alors le soucis vient de ton ordinateur / réseau. Il faut alors regarder du côté des firewall / antivirus qui pourraient bloquer le programme.
 
+**Attention** : ne pas garder la page https://www.pushbullet.com/#following/ ouverte, sinon les commandes ne seront pas transmises au programme.
+
 ### 2) `[Error: Cannot find module 'request-promise-native'] code: 'MODULE_NOT_FOUND'`
 
 Si tu as cette erreur, c'est probablement que tu utilises un RaspberryPi, un Synology ou un système Linux similaire. 
@@ -65,3 +67,7 @@ Pour les Syno, il semble qu'il faille bidouiller un peu plus pour que le program
 * https://www.google.fr/search?q=Synology+startup+node+script
 * https://developer.synology.com/developer-guide/integrate_dsm/run_with_system_boot.html
 * https://github.com/Aymkdn/assistant-plugins/issues/49
+
+### 7) Est-ce que `assistant-freebox` fonctionne avec la Freebox 4k ?
+
+Non, seulement avec la Freebox Révolution (et possible compatibilité avec la Freebox v5 selon si je reçois assez de demandes pour m'y pencher dessus).
