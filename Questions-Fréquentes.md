@@ -61,13 +61,18 @@ Alors cela signifie que ton `pushbullet_token` dans le fichier `configuration.js
 
 En théorie ça devrait être possible. Par contre ça ne serait pas simple à installer et peut avoir un impact négatif sur ta batterie... Si tu veux quand même tenter, tu peux regarder ce [*thread*](https://stackoverflow.com/questions/36632649/running-node-js-on-android) sur comment installer Node sur Android, puis tu devras te débrouiller tout seul !
 
-### 6) J'ai un Synology et le programme ne se relance pas au démarrage
+### 6) Puis-je installer le programme sur mon Freebox Server ?
+
+Non... Le Freebox Server est complétement verrouillé par Free ; il n'est donc pas possible d'y installer `assistant-plugin`. Vous avez besoin d'un système qui tourne 24h/24, ou qui tourne au moins lorsque vous souhaitez utiliser le programme.
+
+### 7) Est-ce que `assistant-freebox` fonctionne avec la Freebox 4k ?
+
+Non, seulement avec la Freebox Révolution (et possible compatibilité avec la Freebox v5 selon si je reçois assez de demandes pour m'y pencher dessus).
+
+### 8) J'ai un Synology et le programme ne se relance pas au démarrage
 
 Pour les Syno, il semble qu'il faille bidouiller un peu plus pour que le programme se relance au démarrage. Voir quelques liens : 
 * https://www.google.fr/search?q=Synology+startup+node+script
 * https://developer.synology.com/developer-guide/integrate_dsm/run_with_system_boot.html
 * https://github.com/Aymkdn/assistant-plugins/issues/49
 
-### 7) Est-ce que `assistant-freebox` fonctionne avec la Freebox 4k ?
-
-Non, seulement avec la Freebox Révolution (et possible compatibilité avec la Freebox v5 selon si je reçois assez de demandes pour m'y pencher dessus).
