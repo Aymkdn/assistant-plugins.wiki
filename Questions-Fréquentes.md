@@ -63,7 +63,7 @@ En théorie ça devrait être possible. Par contre ça ne serait pas simple à i
 
 ### 6) Puis-je installer le programme sur mon Freebox Server ?
 
-Non... Le Freebox Server est complétement verrouillé par Free ; il n'est donc pas possible d'y installer `assistant-plugin`. Vous avez besoin d'un système qui tourne 24h/24, ou qui tourne au moins lorsque vous souhaitez utiliser le programme.
+Non... Le Freebox Server est complétement verrouillé par Free ; il n'est donc pas possible d'y installer `assistant-plugins`.
 
 ### 7) Est-ce que `assistant-freebox` fonctionne avec la Freebox 4k ?
 
