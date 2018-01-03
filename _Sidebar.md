@@ -1,0 +1,1 @@
+1) [J'ai tout bien installé, mais ça ne fonctionne pas...](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#1-jai-tout-bien-install%C3%A9-mais-%C3%A7a-ne-fonctionne-pas) 
