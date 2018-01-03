@@ -4,3 +4,7 @@ Sommaine Questions Fréquentes :
 3) [La freebox s'éteint quand je lui passe une commande](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#3-la-freebox-s%C3%A9teint-quand-je-lui-passe-une-commande)
 4) [`Error: Server responded with a non-101 status: 401 Unauthorized`](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#4-error-server-responded-with-a-non-101-status-401-unauthorized)
 5) [Puis-je installer le programme sur mon téléphone Android ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#5-puis-je-installer-le-programme-sur-mon-t%C3%A9l%C3%A9phone-android-)
+6) [Puis-je installer le programme sur mon Freebox Server ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#6-puis-je-installer-le-programme-sur-mon-freebox-server-)
+7) [Est-ce que `assistant-freebox` fonctionne avec la Freebox 4k ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#7-est-ce-que-assistant-freebox-fonctionne-avec-la-freebox-4k-)
+8) [J'ai un Synology et le programme ne se relance pas au démarrage](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#8-jai-un-synology-et-le-programme-ne-se-relance-pas-au-d%C3%A9marrage)
+9) [J'ai un VPN et `assistant-freebox` ne fonctionne pas quand je l'active](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#9-jai-un-vpn-et-assistant-freebox-ne-fonctionne-pas-quand-je-lactive)
