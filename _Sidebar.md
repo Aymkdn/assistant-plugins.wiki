@@ -1,1 +1,6 @@
+Sommaine Questions Fréquentes : 
 1) [J'ai tout bien installé, mais ça ne fonctionne pas...](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#1-jai-tout-bien-install%C3%A9-mais-%C3%A7a-ne-fonctionne-pas) 
+2) [`[Error: Cannot find module 'request-promise-native'] code: 'MODULE_NOT_FOUND'`](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#2-error-cannot-find-module-request-promise-native-code-module_not_found)
+3) [La freebox s'éteint quand je lui passe une commande](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#3-la-freebox-s%C3%A9teint-quand-je-lui-passe-une-commande)
+4) [`Error: Server responded with a non-101 status: 401 Unauthorized`](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#4-error-server-responded-with-a-non-101-status-401-unauthorized)
+5) [Puis-je installer le programme sur mon téléphone Android ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#5-puis-je-installer-le-programme-sur-mon-t%C3%A9l%C3%A9phone-android-)
