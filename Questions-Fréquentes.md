@@ -76,3 +76,6 @@ Pour les Syno, il semble qu'il faille bidouiller un peu plus pour que le program
 * https://developer.synology.com/developer-guide/integrate_dsm/run_with_system_boot.html
 * https://github.com/Aymkdn/assistant-plugins/issues/49
 
+### 9) J'ai un VPN et `assistant-freebox` ne fonctionne pas quand je l'active
+
+Si tu utilises un VPN, alors tu dois ajouter le paramètre `player_ip` comme expliqué dans [la documentation](https://aymkdn.github.io/assistant-plugins/?plugin=freebox#param-tre-player_ip-).
