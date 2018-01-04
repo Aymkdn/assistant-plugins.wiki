@@ -1,3 +1,5 @@
+Se connecter au RaspberryPi et taper toutes les commandes de cette page dans un terminal.
+
 ### 1. Installation de Node
 
 Commencer par mettre à jour le système avec les commandes : 
@@ -22,7 +24,7 @@ sudo apt-get remove nodejs
 
 Si vous avez une version récente (supérieure à 8.x.x) vous pouvez passer à la [section suivante](#2-cr%C3%A9ation-des-comptes-ifttt-et-pushbullet).
 
-Pour installer Node on va récupérer les sources depuis [http://nodejs.org/dist/](http://nodejs.org/dist/) (ci-dessous un exemple avec la dernière version disponible en version **linux-armv6l**) : 
+Pour installer Node on va récupérer les sources depuis [http://nodejs.org/dist/](http://nodejs.org/dist/) (ci-dessous un exemple avec la dernière version disponible ‐v9.3.0‐ en version **linux-armv6l**) : 
 ```bash
 cd ~
 wget http://nodejs.org/dist/v9.3.0/node-v9.3.0-linux-armv6l.tar.gz
@@ -43,11 +45,10 @@ Maintenant, taper `node -v` et cela devrait retourner **v9.3.0**.
 
 ### 2. Création des Comptes IFTTT et Pushbullet
 
-Se créer un compte sur [IFTTT](http://www.ifttt.com/) (c'est gratuit)
+* Se créer un compte sur [IFTTT](http://www.ifttt.com/) (c'est gratuit)
+* Se créer un compte sur [Pushbullet](https://www.pushbullet.com/) (c'est gratuit) 
 
-Se créer un compte sur [Pushbullet](https://www.pushbullet.com/) (c'est gratuit) 
-
-### Téléchargement
+### 3. Téléchargement
 
 On va télécharger trois fichiers qu'on va placer dans le répertoire **~/assistant-plugins/** : 
 ```bash
@@ -58,25 +59,25 @@ wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/inst
 wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/postinstall.js
 ```
 
-### 3. Ajout des plugins souhaités
+### 4. Ajout des plugins souhaités
 
 Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**) ainsi que le plugin pour [faire parler le Google Home](https://aymkdn.github.io/assistant-plugins/?plugin=notifier) (**assistant-notifier**), il faut taper : 
 ```bash
 npm install assistant-freebox assistant-notifier
 ```
 
-### 4. Installation finale
+### 5. Installation finale
 
 Maintenant on termine avec la commande : 
 ```bash
 npm install --loglevel error
 ```
 
-### 5. Configuration
+### 6. Configuration
 
 Se reporter à [la documentation](https://aymkdn.github.io/assistant-plugins/#-configuration).
 
-### 6. Lancer le programme
+### 7. Lancer le programme
 
 Une fois la configuration mise dans `configuration.json` on peut lancer le programme : 
 ```bash
