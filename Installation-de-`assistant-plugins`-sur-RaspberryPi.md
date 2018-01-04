@@ -1,0 +1,98 @@
+### Installation de Node
+
+Commencer par mettre à jour le système avec les commandes : 
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+```
+Cette opération peut prendre un certain temps, selon depuis quand le système a été mis à jour pour la dernière fois.
+
+On va ensuite vérifier si `node` est déjà installé avec la commande : 
+```bash
+node -v
+```
+
+Si la console retourne : `La commande « node » est introuvable`, cela signifie qu'il n'est pas installé.
+ 
+Si la console retourne une version, alors vérifier qu'il s'agit d'une version récente (> v8.x.x).  
+Si c'est une vieille version (par exemple v0.10.29), alors commencer par désinstaller cette version avec : 
+```bash
+sudo apt-get remove nodejs
+```
+
+Si vous avez une version récente (supérieure à 8.x.x) vous pouvez passer à la [section suivante]().
+
+Pour installer Node on va récupérer les sources depuis [http://nodejs.org/dist/](http://nodejs.org/dist/) (ci-dessous un exemple avec la dernière version disponible en version **linux-armv6l**) : 
+```bash
+cd ~
+wget http://nodejs.org/dist/v9.3.0/node-v9.3.0-linux-armv6l.tar.gz
+```
+
+On décompresse : 
+```bash
+tar xvzf node-v9.3.0-linux-armv6l.tar.gz
+rm -rf node-v9.3.0-linux-armv6l.tar.gz
+```
+
+Ensuite, pour pouvoir utiliser les commandes `node` et `npm` de partout on tape : 
+```bash
+sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/node /usr/bin/node
+sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/npm /usr/bin/npm
+```
+Maintenant, taper `node -v` et cela devrait retourner **v9.3.0**.
+
+### Création des Comptes IFTTT et Pushbullet
+
+Se créer un compte sur [IFTTT](http://www.ifttt.com/) (c'est gratuit)
+
+Se créer un compte sur [Pushbullet](https://www.pushbullet.com/) (c'est gratuit) 
+
+### Téléchargement
+
+On va télécharger trois fichiers qu'on va placer dans le répertoire **~/assistant-plugins/** : 
+```bash
+mkdir assistant-plugins
+cd assistant-plugins
+wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/package.json
+wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/index.js
+wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/postinstall.js
+```
+
+### Ajout des plugins souhaités
+
+Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**) ainsi que le plugin pour [faire parler le Google Home](https://aymkdn.github.io/assistant-plugins/?plugin=notifier) (**assistant-notifier**), il faut taper : 
+```bash
+npm install assistant-freebox assistant-notifier
+```
+
+### Installation finale
+
+Maintenant on termine avec la commande : 
+```bash
+npm install --loglevel error
+```
+
+### Configuration
+
+Se reporter à [la documentation](https://aymkdn.github.io/assistant-plugins/#-configuration).
+
+### Lancer le programme
+
+Une fois la configuration mise dans `configuration.json` on peut lancer le programme : 
+```bash
+node index.js
+```
+
+Le programme devrait retourner : 
+        ```
+        [assistant] 2 plugins trouvés.
+        [assistant] Chargement du plugin 'freebox'
+        [assistant-freebox] Récupération des chaines télé sur free.fr...
+        [assistant-freebox] Récupération des chaines sur free.fr terminée !
+        [assistant-freebox] Plugin chargé et prêt.
+        [assistant] Chargement du plugin 'notifier'
+        [assistant-notifier] Plugin chargé et prêt.
+        [assistant] Prêt à écouter les commandes via PushBullet
+        ```
+
+Tout est prêt. S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
