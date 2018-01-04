@@ -1,4 +1,4 @@
-### Installation de Node
+### 1. Installation de Node
 
 Commencer par mettre à jour le système avec les commandes : 
 ```bash
@@ -41,7 +41,7 @@ sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/npm /usr/bin/npm
 ```
 Maintenant, taper `node -v` et cela devrait retourner **v9.3.0**.
 
-### Création des Comptes IFTTT et Pushbullet
+### 2. Création des Comptes IFTTT et Pushbullet
 
 Se créer un compte sur [IFTTT](http://www.ifttt.com/) (c'est gratuit)
 
@@ -58,25 +58,25 @@ wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/inst
 wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/postinstall.js
 ```
 
-### Ajout des plugins souhaités
+### 3. Ajout des plugins souhaités
 
 Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**) ainsi que le plugin pour [faire parler le Google Home](https://aymkdn.github.io/assistant-plugins/?plugin=notifier) (**assistant-notifier**), il faut taper : 
 ```bash
 npm install assistant-freebox assistant-notifier
 ```
 
-### Installation finale
+### 4. Installation finale
 
 Maintenant on termine avec la commande : 
 ```bash
 npm install --loglevel error
 ```
 
-### Configuration
+### 5. Configuration
 
 Se reporter à [la documentation](https://aymkdn.github.io/assistant-plugins/#-configuration).
 
-### Lancer le programme
+### 6. Lancer le programme
 
 Une fois la configuration mise dans `configuration.json` on peut lancer le programme : 
 ```bash
@@ -84,15 +84,17 @@ node index.js
 ```
 
 Le programme devrait retourner : 
-        ```
-        [assistant] 2 plugins trouvés.
-        [assistant] Chargement du plugin 'freebox'
-        [assistant-freebox] Récupération des chaines télé sur free.fr...
-        [assistant-freebox] Récupération des chaines sur free.fr terminée !
-        [assistant-freebox] Plugin chargé et prêt.
-        [assistant] Chargement du plugin 'notifier'
-        [assistant-notifier] Plugin chargé et prêt.
-        [assistant] Prêt à écouter les commandes via PushBullet
-        ```
+```
+  [assistant] 2 plugins trouvés.
+  [assistant] Chargement du plugin 'freebox'   
+  [assistant-freebox] Récupération des chaines télé sur free.fr...   
+  [assistant-freebox] Récupération des chaines sur free.fr terminée !  
+  [assistant-freebox] Plugin chargé et prêt.  
+  [assistant] Chargement du plugin 'notifier'  
+  [assistant-notifier] Plugin chargé et prêt.  
+  [assistant] Prêt à écouter les commandes via PushBullet  
+```
 
-Tout est prêt. S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
+Tout est prêt.
+
+S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
