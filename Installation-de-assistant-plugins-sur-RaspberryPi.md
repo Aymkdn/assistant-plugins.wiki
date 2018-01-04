@@ -99,3 +99,40 @@ Le programme devrait retourner :
 Tout est prêt.
 
 S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
+
+### 8. Mettre en tâche de fond
+
+Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond (et qu'il se relance au démarrage).
+
+Pour se faire, taper les commandes suivantes : 
+```bash
+cd ~
+npm install pm2 -g
+sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/bin/pm2
+pm2 startup
+```
+
+Cela devrait vous indiquer un message comme celui-ci : 
+```
+[PM2] Init System found: systemd
+[PM2] To setup the Startup Script, copy/paste the following command:
+sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6lbin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+```
+
+On va donc recopier la commande donnée dans notre console : 
+```bash
+sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6lbin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+```
+
+Maintenant on lui dit de lancer `assistant-plugins` puis on va sauvegarder : 
+```bash
+pm2 start index.js
+pm2 save
+```
+
+Finalement on peut redémarrer pour tester.
+
+Pour voir la console de `assistant-plugins` (et les éventuels messages d'erreur), il faudra taper : 
+```bash
+pm2 monit
+```
