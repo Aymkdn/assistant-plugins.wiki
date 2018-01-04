@@ -1,7 +1,9 @@
 On va d'abord vérifier si `node` est déjà installé avec la commande : `node -v`
 
-Si la console retourne : `La commande « node » est introuvable`, cela signifie qu'il n'est pas installé. Voir la suite : [Installation](#Installation).
-Si la console retourne une version, alors vérifier qu'il s'agit d'une version récente (> v8.x.x). Si vous avez une vieille version (par exemple v0.10.29), alors commencer par désinstaller cette version avec : `sudo apt-get remove nodejs`, puis passer à l'[Installation](#Installation).
+Si la console retourne : `La commande « node » est introuvable`, cela signifie qu'il n'est pas installé. Voir la suite : [Installation](#Installation). 
+ 
+Si la console retourne une version, alors vérifier qu'il s'agit d'une version récente (> v8.x.x).  
+Si c'est une vieille version (par exemple v0.10.29), alors commencer par désinstaller cette version avec : `sudo apt-get remove nodejs`, puis passer à l'[Installation](#Installation).
 
 ### Installation
 
