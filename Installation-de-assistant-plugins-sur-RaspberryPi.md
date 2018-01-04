@@ -20,7 +20,7 @@ Si c'est une vieille version (par exemple v0.10.29), alors commencer par désins
 sudo apt-get remove nodejs
 ```
 
-Si vous avez une version récente (supérieure à 8.x.x) vous pouvez passer à la [section suivante]().
+Si vous avez une version récente (supérieure à 8.x.x) vous pouvez passer à la [section suivante](#2-cr%C3%A9ation-des-comptes-ifttt-et-pushbullet).
 
 Pour installer Node on va récupérer les sources depuis [http://nodejs.org/dist/](http://nodejs.org/dist/) (ci-dessous un exemple avec la dernière version disponible en version **linux-armv6l**) : 
 ```bash
