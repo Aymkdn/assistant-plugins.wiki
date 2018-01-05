@@ -68,10 +68,12 @@ wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/inst
 
 ### 4. Ajout des plugins souhaités
 
-Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**) ainsi que le plugin pour [faire parler le Google Home](https://aymkdn.github.io/assistant-plugins/?plugin=notifier) (**assistant-notifier**), il faut taper : 
+Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**), il faut taper : 
 ```bash
-npm install assistant-freebox assistant-notifier
+npm install assistant-freebox
 ```
+
+Et on fera de même pour les plugins qu'on souhaite installer.
 
 ### 5. Installation finale
 
