@@ -96,14 +96,14 @@ node index.js
 ```
 
 Le programme devrait retourner : 
-```
-  [assistant] 1 plugins trouvé.
-  [assistant] Chargement du plugin 'freebox'   
-  [assistant-freebox] Récupération des chaines télé sur free.fr...   
-  [assistant-freebox] Récupération des chaines sur free.fr terminée !  
-  [assistant-freebox] Plugin chargé et prêt.  
-  [assistant] Prêt à écouter les commandes via PushBullet  
-```
+> ```
+>   [assistant] 1 plugins trouvé.
+>   [assistant] Chargement du plugin 'freebox'   
+>   [assistant-freebox] Récupération des chaines télé sur free.fr...   
+>   [assistant-freebox] Récupération des chaines sur free.fr terminée !  
+>   [assistant-freebox] Plugin chargé et prêt.  
+>   [assistant] Prêt à écouter les commandes via PushBullet  
+> ```
 
 Tout est prêt.
 
@@ -121,19 +121,31 @@ sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/bin/pm2
 pm2 startup
 ```
 
-Cela devrait vous indiquer un message comme celui-ci : 
-```
-[PM2] Init System found: systemd
-[PM2] To setup the Startup Script, copy/paste the following command:
-sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6lbin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
-```
+**Selon la version de RaspberryPi** que vous avez, vous devrez entrer une **commande supplémentaire**. Par exemple il **pourrait** indiquer un message comme celui-ci : 
+> ```
+> [PM2] Init System found: systemd  
+> [PM2] To setup the Startup Script, copy/paste the following command:  
+> sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6lbin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+> ```
 
-On va donc recopier la commande donnée dans notre console : 
-```bash
-sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6lbin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
-```
+Et, comme le message le stipule (*To setup the Startup Script, copy/paste the following command*) il faudra recopier la commande donnée dans la console.
 
-Maintenant on lui dit de lancer `assistant-plugins` puis on va sauvegarder : 
+Dans le cas contraire, si `pm2 startup` donne un message comme celui-ci : 
+
+
+> ```
+> [DONE]  
+> +---------------------------------------+  
+> [PM2] Freeze a process list on reboot via:  
+> $ pm2 save  
+>   
+> [PM2] Remove init script via:  
+> $ pm2 unstartup systemd
+> ```
+
+Cela signifie que tout est OK (*Done*).
+
+Maintenant on peut continuer et lui dire qu'il doit lancer `assistant-plugins`, et enfin on va sauvegarder pour que ce soit pris en compte au démarrage : 
 ```bash
 pm2 start index.js
 pm2 save
