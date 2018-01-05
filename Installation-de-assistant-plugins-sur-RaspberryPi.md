@@ -57,12 +57,14 @@ Maintenant, taper `node -v` et cela devrait retourner **v9.3.0**.
 
 On va télécharger trois fichiers qu'on va placer dans le répertoire **~/assistant-plugins/** : 
 ```bash
-mkdir assistant-plugins
-cd assistant-plugins
+mkdir ~/assistant-plugins
+cd ~/assistant-plugins
 wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/package.json
 wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/index.js
 wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/postinstall.js
 ```
+
+**ATTENTION** : toutes les commandes suivantes sont à faire dans le dossier **~/assistant-plugins/** créé juste au-dessus.
 
 ### 4. Ajout des plugins souhaités
 
