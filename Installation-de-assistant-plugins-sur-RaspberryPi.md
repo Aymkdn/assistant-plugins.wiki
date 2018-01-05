@@ -1,5 +1,7 @@
 Se connecter au RaspberryPi et taper toutes les commandes de cette page dans un terminal.
 
+**ATTENTION** : toutes les commandes sont à exécuter en utilisateur normal (utilisateur **pi** par exemple, il faut éviter d'utiliser l'utilisateur **root**)
+
 ### 1. Installation de Node
 
 Commencer par mettre à jour le système avec les commandes : 
@@ -39,8 +41,11 @@ rm -rf node-v9.3.0-linux-armv6l.tar.gz
 Ensuite, pour pouvoir utiliser les commandes `node` et `npm` de partout on tape : 
 ```bash
 sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/node /usr/bin/node
+sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/node /usr/local/bin/node
 sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/npm /usr/bin/npm
+sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/npm /usr/local/bin/npm
 ```
+
 Maintenant, taper `node -v` et cela devrait retourner **v9.3.0**.
 
 ### 2. Création des Comptes IFTTT et Pushbullet
