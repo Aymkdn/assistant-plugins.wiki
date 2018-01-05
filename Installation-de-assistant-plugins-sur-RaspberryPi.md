@@ -77,8 +77,10 @@ npm install assistant-freebox assistant-notifier
 
 Maintenant on termine avec la commande : 
 ```bash
-npm install --loglevel error
+npm install --loglevel error && npm run-script postinstall
 ```
+
+Des erreurs peuvent apparaitre durant cette étape, mais normalement elles peuvent être ignorées.
 
 ### 6. Configuration
 
