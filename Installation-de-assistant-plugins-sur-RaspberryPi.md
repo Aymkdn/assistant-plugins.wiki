@@ -109,7 +109,7 @@ Tout est prêt.
 
 S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
 
-### 8. Mettre en tâche de fond
+### 8. Mettre en tâche de fond (optionnel)
 
 Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond (et qu'il se relance au démarrage).
 
