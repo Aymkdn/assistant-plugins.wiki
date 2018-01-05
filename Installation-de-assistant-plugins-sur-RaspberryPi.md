@@ -97,13 +97,11 @@ node index.js
 
 Le programme devrait retourner : 
 ```
-  [assistant] 2 plugins trouvés.
+  [assistant] 1 plugins trouvé.
   [assistant] Chargement du plugin 'freebox'   
   [assistant-freebox] Récupération des chaines télé sur free.fr...   
   [assistant-freebox] Récupération des chaines sur free.fr terminée !  
   [assistant-freebox] Plugin chargé et prêt.  
-  [assistant] Chargement du plugin 'notifier'  
-  [assistant-notifier] Plugin chargé et prêt.  
   [assistant] Prêt à écouter les commandes via PushBullet  
 ```
 
