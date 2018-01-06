@@ -1,14 +1,14 @@
-Ce guide est expérimental puisque je ne possède pas de NAS, mais seulement un simulateur de DSM3615xs. Je modifierai/améliorerai ce guide au fur et à mesure que j'aurai des retours des utilisateurs. Pour le moment ce sont des *pistes* qu'il faudra explorer.
+Ce guide est expérimental puisque je ne possède pas de NAS, mais seulement un simulateur de DSM3615xs. Je modifierai/améliorerai ce guide au fur et à mesure que j'aurai des retours des utilisateurs.
 
-# Installation de Node
+### 1. Installation de Node
 
 On va installer le paquet **Debian Chroot** depuis https://synocommunity.com/ en utilisant le gestionnaire de package.
 
 Pour cela, on se rend dans l'interface Synology, puis dans **Centre de Paquets > Paramètres**.
-* Dans l'onglet **Général**, sélectionner **N'importe quel éditeur** pour **Autoriser l'installation de paquets publiés par:**.
+* Dans l'onglet **Général**, sélectionner **N'importe quel éditeur** pour **"Autoriser l'installation de paquets publiés par"**.
 * Dans l'onglet **Sources de paquet**, cliquer sur le bouton **Ajouter**, puis mettre **"SynoCommunity"** pour le nom et http://packages.synocommunity.com/ pour l'emplacement
 
-On cliquer sur *OK* pour fermer les paramètres puis sur le bouton **Actualiser**. Maintenant, se rendre dans l'onglet vertical **Communauté** et chercher le paquet **Debian Chroot** qu'on installe.
+Cliquer sur *OK* pour fermer les paramètres puis sur le bouton **Actualiser**. Maintenant, se rendre dans l'onglet vertical **Communauté** et chercher le paquet **Debian Chroot** qu'on installe.
 
 Une fois installé, on s'assure de choisir **"Lancer"** dans le groupe d'actions.
 
@@ -44,11 +44,11 @@ apt-get install locales nano
 dpkg-reconfigure locales
 dpkg-reconfigure tzdata 
 ```
- # fr_FR.UTF-8 UTF-8
-# default locale fr_FR.UTF-8
+
 
 Une fois tout à jour, on installe [nvm](https://github.com/creationix/nvm/) : 
 ```bash
+cd ~
 apt install nano
 wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.8/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
@@ -67,11 +67,72 @@ node -v # retourne v9.3.0
 
 On va rajouter deux lignes dans le fichier `.bashrc`. Pour cela on ouvre notre fichier : 
 ```bash
-nano .bashrc
+nano ~/.bashrc
 ```
 Puis on y ajouter les deux lignes ci-dessous : 
 > export NVM_DIR="$HOME/.nvm"
 > [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 
-On enregistre (CTRL-X puis 'Y').
+On enregistre (avec CTRL-X puis 'Y').
+
+### 2. Création des Comptes IFTTT et Pushbullet
+
+* Se créer un compte sur [IFTTT](http://www.ifttt.com/) (c'est gratuit)
+* Se créer un compte sur [Pushbullet](https://www.pushbullet.com/) (c'est gratuit) 
+
+### 3. Téléchargement
+
+On va télécharger trois fichiers qu'on va placer dans le répertoire **~/assistant-plugins/** : 
+```bash
+mkdir ~/assistant-plugins
+cd ~/assistant-plugins
+wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/package.json
+wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/index.js
+wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/install/postinstall.js
+```
+
+**ATTENTION** : toutes les commandes suivantes sont à faire dans le dossier **~/assistant-plugins/** créé juste au-dessus.
+
+### 4. Ajout des plugins souhaités
+
+Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**), il faut taper : 
+```bash
+npm install assistant-freebox --save
+```
+
+Et on fera de même pour les plugins qu'on souhaite installer.
+
+### 5. Installation finale
+
+Maintenant on termine avec la commande : 
+```bash
+npm install --loglevel error && npm run-script postinstall
+```
+
+Des erreurs peuvent apparaitre durant cette étape, mais normalement elles peuvent être ignorées.
+
+### 6. Configuration
+
+Se reporter à [la documentation](https://aymkdn.github.io/assistant-plugins/#-configuration).
+
+### 7. Lancer le programme
+
+Une fois la configuration mise dans `configuration.json` on peut lancer le programme : 
+```bash
+node index.js
+```
+
+Le programme devrait retourner : 
+> ```
+>   [assistant] 1 plugins trouvé.
+>   [assistant] Chargement du plugin 'freebox'   
+>   [assistant-freebox] Récupération des chaines télé sur free.fr...   
+>   [assistant-freebox] Récupération des chaines sur free.fr terminée !  
+>   [assistant-freebox] Plugin chargé et prêt.  
+>   [assistant] Prêt à écouter les commandes via PushBullet  
+> ```
+
+Tout est prêt.
+
+S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
 
