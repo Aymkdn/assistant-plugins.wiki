@@ -117,8 +117,17 @@ Pour se faire, taper les commandes suivantes :
 ```bash
 cd ~
 npm install pm2 -g
+```
+
+Si vous avez dû installer une version spéciale de Node comme je l'ai expliqué plus haut (en la téléchargeant depuis [http://nodejs.org/dist/](http://nodejs.org/dist/)), alors vous devrez sûrement taper les commandes suivantes : 
+```bash
 sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/bin/pm2
-pm2 startup
+sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/local/bin/pm2
+`` 
+
+Maintenant on lance le script de démarrage de `pm2`:
+```bash
+sudo pm2 startup
 ```
 
 **Selon la version de RaspberryPi** que vous avez, vous devrez entrer une **commande supplémentaire**. Par exemple il **pourrait** indiquer un message comme celui-ci : 
