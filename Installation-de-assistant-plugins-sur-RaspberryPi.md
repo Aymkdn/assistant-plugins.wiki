@@ -70,7 +70,7 @@ wget https://raw.githubusercontent.com/Aymkdn/assistant-plugins/master/docs/inst
 
 Par exemple, si vous voulez installer le plugin pour [piloter la Freebox](https://aymkdn.github.io/assistant-plugins/?plugin=freebox) (**assistant-freebox**), il faut taper : 
 ```bash
-npm install assistant-freebox
+npm install assistant-freebox --save
 ```
 
 Et on fera de même pour les plugins qu'on souhaite installer.
