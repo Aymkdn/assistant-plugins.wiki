@@ -136,3 +136,16 @@ Tout est prêt.
 
 S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
 
+### 8. Mettre en tâche de fond
+
+Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond (et qu'il se relance au démarrage).
+
+Pour se faire, taper les commandes suivantes :
+```bash
+cd ~/assistant-plugins/
+npm install pm2 -g
+```
+
+Si vous avez l'erreur `npm ERR! Cannot read property 'length' of undefined`, alors ouvrir le fichier `~/.nvm/versions/node/v9.3.0/lib/node_modules/npm/node_modules/worker-farm/lib/farm.js` et mettre `maxConcurrentWorkers` à **1**. Puis on recommence les commandes ci-dessus.
+
+*en cours de rédaction*
