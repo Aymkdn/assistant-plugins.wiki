@@ -123,7 +123,7 @@ Si vous avez dû installer une version spéciale de Node comme je l'ai expliqué
 ```bash
 sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/bin/pm2
 sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/local/bin/pm2
-`` 
+```
 
 Maintenant on lance le script de démarrage de `pm2`:
 ```bash
