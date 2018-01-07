@@ -1,79 +1,95 @@
-Ce guide est expérimental puisque je ne possède pas de NAS, mais seulement un simulateur de DSM3615xs. Je modifierai/améliorerai ce guide au fur et à mesure que j'aurai des retours des utilisateurs.
+Ce guide est expérimental puisque je ne possède pas de NAS, mais seulement un simulateur de DSM3615xs avec 
+**DSM 5.2-5644**. Je modifierai/améliorerai ce guide au fur et à mesure que j'aurai des retours des utilisateurs.
 
 ### 1. Installation de Node
 
-On va installer le paquet **Debian Chroot** depuis https://synocommunity.com/ en utilisant le gestionnaire de package.
+On va installer **opkg** en suivant les instructions données sur ce site (si vous avez des difficultés, [ouvrez un issue](https://github.com/Aymkdn/assistant-plugins/issues) et je vous aiderai) : https://www.skyminds.net/nas-synology-installer-entware-ipkg-applications/
 
-Pour cela, on se rend dans l'interface Synology, puis dans **Centre de Paquets > Paramètres**.
-* Dans l'onglet **Général**, sélectionner **N'importe quel éditeur** pour **"Autoriser l'installation de paquets publiés par"**.
-* Dans l'onglet **Sources de paquet**, cliquer sur le bouton **Ajouter**, puis mettre **"SynoCommunity"** pour le nom et http://packages.synocommunity.com/ pour l'emplacement
-
-Cliquer sur *OK* pour fermer les paramètres puis sur le bouton **Actualiser**. Maintenant, se rendre dans l'onglet vertical **Communauté** et chercher le paquet **Debian Chroot** qu'on installe.
-
-Une fois installé, on s'assure de choisir **"Lancer"** dans le groupe d'actions.
-
-Maintenant on va se connecter en SSH à notre Synology (en allant dans **Panneau de Configuration > Mode Avancé > Applications > Terminal & SNMP > Terminal > Activer le service SSH**).
-
-On utilise un logiciel (comme [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)) pour se connecter à l'adresse IP de notre Synology (par exemple *192.168.0.12*) sur le port **22** (ou celui que vous avez indiqué quand vous avez activé le service SSH).
-
-Au moment du login, entrer **root**, et pour le mot de passe, c'est celui qui est utilisé pour se connecter à l'interface du Syno.
-
-Vous devriez avoir une invite comme celle-là : 
-> ```bash
-> Syno> 
-> ```
-
-On va alors taper : 
+Une fois **opkg** installé, on va vérifier qu'on a accès aux commandes (chez moi ça ne s'est pas fait) pour cela on tape : 
 ```bash
-/var/packages/debian-chroot/scripts/start-stop-status chroot
+which opkg
 ```
 
-Ce qui va donner une nouvelle invite : 
-> ```bash
-> root@Syno:/#
-> ```
-
-On se trouve maintenant à l'intérieur de Debian. On met à jour : 
-```bash
-apt-get update && apt-get upgrade
+Si cela ne retourne rien, alors éditer le fichier `/root/.profile` pour modifier la ligne ci-dessous : 
+```
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/syno/sbin:/usr/syno/bin:/usr/local/sbin:/usr/local/bin
+```
+En ajoutant `:/opt/bin` à la fin pour avoir : 
+```
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/syno/sbin:/usr/syno/bin:/usr/local/sbin:/usr/local/bin
 ```
 
-On peut aussi configurer son environnement avec : 
+On enregistre le fichier. Et pour que ce soit pris en compte immédiatement (sans devoir se reloguer), on va taper dans la console : 
 ```bash
-apt-get install locales nano
-dpkg-reconfigure locales
-dpkg-reconfigure tzdata 
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/syno/sbin:/usr/syno/bin:/usr/local/sbin:/usr/local/bin:/opt/bin
+export PATH
 ```
 
+Maintenant `which opkg` devrait retourner : `/opt/bin/opkg`
 
-Une fois tout à jour, on installe [nvm](https://github.com/creationix/nvm/) : 
+On peut passer aux choses sérieuses en installant quelques paquets : 
+```bash
+opkg install bash nano grep busybox
+```
+
+On passe sous bash en tapant : 
+```bash
+bash
+```
+
+Le prompt va changer de `Syno>` à `bash-4.3#`.
+
+On va maintenant devoir installer une version plus récente de `grep`. Pour cela : 
+```bash
+opkg install gcc make
+wget http://ftp.gnu.org/gnu/grep/grep-3.1.tar.xz
+tar xf grep-3.1.tar.xz
+rm -rf grep-3.1.tar.xz
+cd grep-3.1
+./configure --prefix=/opt
+make
+make install
+mv /bin/grep /bin/grep_legacy
+ln -s /opt/bin/grep /bin/grep
+```
+
+On installe maintenant `nvm` : 
 ```bash
 cd ~
-apt install nano
 wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.8/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 ```
 
-Ensuite, on installe node : 
+Et finalement : 
 ```bash
 nvm install node
 ```
 
-Si tout se passe bien, vous devriez avoir la dernière version de Node : 
+Vous aurez peut-être des erreurs (*! WARNING: Version 'node' does not exist.*), mais elles peuvent être **ignorées**.
+Vérifier si cela a fonctionné en tapant : 
 ```bash
-node -v # retourne v9.3.0
+node -v
 ```
 
-On va rajouter deux lignes dans le fichier `.bashrc`. Pour cela on ouvre notre fichier : 
-```bash
-nano ~/.bashrc
-```
-Puis on y ajouter les deux lignes ci-dessous : 
-> export NVM_DIR="$HOME/.nvm"
-> [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+Si cela retourne une version de Node (par exemple *v9.3.0*), alors on est bon.
 
-On enregistre (avec CTRL-X puis 'Y').
+Une dernière étape : 
+```bash
+which node
+```
+Va retourner un chemin (par exemple */root/.nvm/versions/node/v9.3.0/bin/node*) que l'on va utiliser pour créer un alias : 
+```bash
+ln -s /root/.nvm/versions/node/v9.3.0/bin/node /opt/bin/node
+```
+
+Et on fait pareil pour `npm` : 
+```bash
+which npm # retourne quelque chose comme */root/.nvm/versions/node/v9.3.0/bin/node*
+ln -s /root/.nvm/versions/node/v9.3.0/bin/npm /opt/bin/npm
+```
+
+Et voilà :-)
 
 ### 2. Création des Comptes IFTTT et Pushbullet
 
@@ -138,7 +154,7 @@ S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes so
 
 ### 8. Mettre en tâche de fond
 
-Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond (et qu'il se relance au démarrage).
+Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond et qu'il se relance au démarrage.
 
 Pour se faire, taper les commandes suivantes :
 ```bash
