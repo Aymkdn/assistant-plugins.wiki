@@ -35,7 +35,6 @@ wget http://nodejs.org/dist/v9.3.0/node-v9.3.0-linux-armv6l.tar.gz
 On décompresse : 
 ```bash
 tar xvzf node-v9.3.0-linux-armv6l.tar.gz
-rm -rf node-v9.3.0-linux-armv6l.tar.gz
 ```
 
 Ensuite, pour pouvoir utiliser les commandes `node` et `npm` de partout on tape : 
