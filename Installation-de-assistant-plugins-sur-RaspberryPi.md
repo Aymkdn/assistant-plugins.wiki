@@ -89,8 +89,9 @@ Se reporter à [la documentation](https://aymkdn.github.io/assistant-plugins/#-c
 
 ### 7. Lancer le programme
 
-Une fois la configuration mise dans `configuration.json` on peut lancer le programme : 
+Une fois la configuration mise dans `configuration.json` on peut lancer le programme (s'assurer d'être bien dans le répertoire **assistant-plugins**) : 
 ```bash
+cd ~/assistant-plugins/
 node index.js
 ```
 
