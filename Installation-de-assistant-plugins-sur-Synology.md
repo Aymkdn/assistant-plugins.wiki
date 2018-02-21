@@ -10,7 +10,7 @@ Une fois **opkg** installé, on va vérifier qu'on a accès aux commandes (chez 
 which opkg
 ```
 
-Si cela ne retourne rien, alors éditer le fichier `/root/.profile` pour modifier la ligne ci-dessous : 
+Si cela ne retourne rien, alors éditer le fichier `/root/.profile` (ou `/etc/profile` selon les cas) pour modifier la ligne ci-dessous : 
 ```
 PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/syno/sbin:/usr/syno/bin:/usr/local/sbin:/usr/local/bin
 ```
