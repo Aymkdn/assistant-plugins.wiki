@@ -26,6 +26,14 @@ sudo apt-get remove nodejs
 
 Si vous avez une version récente (supérieure à 8.x.x) vous pouvez passer à la [section suivante](#2-cr%C3%A9ation-des-comptes-ifttt-et-pushbullet).
 
+On va regarder la version ARM qu'on a. Pour cela on tape : 
+```bash
+cat /proc/cpuinfo
+```
+
+Ici on voit que c'est du **ARM v6l** : 
+![armcpuinfo](https://user-images.githubusercontent.com/946315/36629114-ffd92908-1951-11e8-97b0-6b0154cfbe6e.png)
+
 Pour installer Node on va récupérer les sources depuis [http://nodejs.org/dist/](http://nodejs.org/dist/) (ci-dessous un exemple avec la dernière version disponible ‐v9.3.0‐ en version **linux-armv6l**) : 
 ```bash
 cd ~
