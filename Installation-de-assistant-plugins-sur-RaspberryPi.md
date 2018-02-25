@@ -137,28 +137,21 @@ cd ~
 npm install pm2 -g
 ```
 
-Si vous avez dû installer une version spéciale de Node comme je l'ai expliqué plus haut (en la téléchargeant depuis [http://nodejs.org/dist/](http://nodejs.org/dist/)), alors vous devrez sûrement taper les commandes suivantes : 
-```bash
-sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/bin/pm2
-sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/pm2 /usr/local/bin/pm2
-```
-
 Maintenant on lance le script de démarrage de `pm2`:
 ```bash
-sudo pm2 startup
+pm2 startup
 ```
 
 **Selon la version de RaspberryPi** que vous avez, vous devrez entrer une **commande supplémentaire**. Par exemple il **pourrait** indiquer un message comme celui-ci : 
 > ```
 > [PM2] Init System found: systemd  
 > [PM2] To setup the Startup Script, copy/paste the following command:  
-> sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6lbin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+> sudo env PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6l/bin /home/pi/node-v9.3.0-linux-armv6l/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
 > ```
 
 Et, comme le message le stipule (*To setup the Startup Script, copy/paste the following command*) il faudra recopier la commande donnée dans la console.
 
 Dans le cas contraire, si `pm2 startup` donne un message comme celui-ci : 
-
 
 > ```
 > [DONE]  
@@ -196,3 +189,19 @@ pm2 stop 0
 # puis on le relance
 pm2 start 0
 ```
+
+**Si après un reboot, cela ne fonctionne pas, alors voici une méthode alternative.**
+
+On va taper utiliser `crontab` en tapant : 
+```bash
+crontab -e
+```
+
+Puis, tout en bas du fichier édité, on va mettre la ligne : 
+```
+@reboot /home/pi/node-v9.3.0-linux-armv6l/bin/node /home/pi/assistant-plugins/index.js > /home/pi/assistant-plugins.log &
+```
+
+On enregistre avec `CTRL X`, suivi de O (pour Oui) ou Y (pour Yes) selon la langue. Puis on redémarre.
+
+On peut vérifier les logs en regardant le contenu du fichier `/home/pi/assistant-plugins.log`. Pour arrêter le programme on utilisera la commande `ps aux` afin de lister tous les processus, puis un `kill -9 PID` avec `PID` qui correspond à l'ID du processus `/home/pi/node-v9.3.0-linux-armv6l/bin/node`
