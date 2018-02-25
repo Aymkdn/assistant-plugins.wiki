@@ -31,7 +31,8 @@ On va regarder la version ARM qu'on a. Pour cela on tape :
 cat /proc/cpuinfo
 ```
 
-Ici on voit que c'est du **ARM v6l** : 
+Ici on voit que c'est du **ARM v6l** :  
+
 ![armcpuinfo](https://user-images.githubusercontent.com/946315/36629114-ffd92908-1951-11e8-97b0-6b0154cfbe6e.png)
 
 Pour installer Node on va récupérer les sources depuis [http://nodejs.org/dist/](http://nodejs.org/dist/) (ci-dessous un exemple avec la dernière version disponible ‐v9.3.0‐ en version **linux-armv6l**) : 
@@ -45,15 +46,24 @@ On décompresse :
 tar xvzf node-v9.3.0-linux-armv6l.tar.gz
 ```
 
-Ensuite, pour pouvoir utiliser les commandes `node` et `npm` de partout on tape : 
+Ensuite, pour pouvoir utiliser les commandes `node` et `npm` de partout on va modifier le fichier `~/.bashrc` : 
 ```bash
-sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/node /usr/bin/node
-sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/node /usr/local/bin/node
-sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/npm /usr/bin/npm
-sudo ln -s ~/node-v9.3.0-linux-armv6l/bin/npm /usr/local/bin/npm
+nano ~/.bashrc
 ```
 
-Maintenant, taper `node -v` et cela devrait retourner **v9.3.0**.
+À la fin du fichier on ajoute la ligne : 
+```bash
+export PATH=$PATH:/home/pi/node-v9.3.0-linux-armv6l/bin
+```
+
+Puis on enregistre avec CTRL X, suivi par O (pour Oui) ou Y (pour Yes) selon la langue.
+
+Enfin on tape la commande ci-dessous pour prendre en compte la modification du fichier : 
+```bash
+source ~/.bashrc
+```
+
+Maintenant, taper `node -v` devrait retourner **v9.3.0**.
 
 ### 2. Création des Comptes IFTTT et Pushbullet
 
