@@ -134,7 +134,7 @@ Une fois que tout a été testé et que cela fonctionne, il est possible de pass
 Pour se faire, taper les commandes suivantes : 
 ```bash
 cd ~
-sudo npm install pm2 -g
+npm install pm2 -g
 ```
 
 Si vous avez dû installer une version spéciale de Node comme je l'ai expliqué plus haut (en la téléchargeant depuis [http://nodejs.org/dist/](http://nodejs.org/dist/)), alors vous devrez sûrement taper les commandes suivantes : 
