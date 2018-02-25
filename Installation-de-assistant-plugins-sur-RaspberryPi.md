@@ -190,9 +190,9 @@ pm2 stop 0
 pm2 start 0
 ```
 
-**Si après un reboot, cela ne fonctionne pas, alors voici une méthode alternative.**
+Si après un **reboot**, le programme **ne s'est pas lancé**, alors voici une **méthode alternative**.
 
-On va taper utiliser `crontab` en tapant : 
+On va utiliser `crontab` en tapant : 
 ```bash
 crontab -e
 ```
@@ -202,6 +202,8 @@ Puis, tout en bas du fichier édité, on va mettre la ligne :
 @reboot /home/pi/node-v9.3.0-linux-armv6l/bin/node /home/pi/assistant-plugins/index.js > /home/pi/assistant-plugins.log &
 ```
 
-On enregistre avec `CTRL X`, suivi de O (pour Oui) ou Y (pour Yes) selon la langue. Puis on redémarre.
+On enregistre avec `CTRL X`, suivi de O (pour Oui) ou Y (pour Yes) selon la langue.
+
+Puis on **redémarre**.
 
 On peut vérifier les logs en regardant le contenu du fichier `/home/pi/assistant-plugins.log`. Pour arrêter le programme on utilisera la commande `ps aux` afin de lister tous les processus, puis un `kill -9 PID` avec `PID` qui correspond à l'ID du processus `/home/pi/node-v9.3.0-linux-armv6l/bin/node`
