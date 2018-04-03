@@ -127,9 +127,33 @@ Tout est prêt.
 
 S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes souhaitées.
 
-### 8. Mettre en tâche de fond (optionnel)
+### 8. Lancer au redémarrage
 
-Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond (et qu'il se relance au démarrage).
+Deux méthodes possibles.
+
+#### Méthode 1 : `crontab`
+
+On va utiliser `crontab` en tapant : 
+```bash
+crontab -e
+```
+
+Puis, tout en bas du fichier édité, on va mettre la ligne (*attention de bien utiliser le même chemin défini dans les étapes précédentes selon la version de Node qui a été installée*): 
+```
+@reboot /home/pi/node-v9.3.0-linux-armv6l/bin/node /home/pi/assistant-plugins/index.js > /home/pi/assistant-plugins.log &
+```
+
+On enregistre avec `CTRL X`, suivi de O (pour Oui) ou Y (pour Yes) selon la langue.
+
+Puis on **redémarre**.
+
+On peut vérifier les logs en regardant le contenu du fichier `/home/pi/assistant-plugins.log`. Pour arrêter le programme on utilisera la commande `ps aux` afin de lister tous les processus, puis un `kill -9 PID` avec `PID` qui correspond à l'ID du processus `/home/pi/node-v9.3.0-linux-armv6l/bin/node`
+
+#### Méthode 2 : `pm2`
+
+*Il semble que cette méthode ne fonctionne pas chez plusieurs utilisateurs*
+
+On va utiliser [`pm2`](http://pm2.keymetrics.io/) pour lancer le programme au démarrage.
 
 Pour se faire, taper les commandes suivantes : 
 ```bash
@@ -190,20 +214,4 @@ pm2 stop 0
 pm2 start 0
 ```
 
-Si après un **reboot**, le programme **ne s'est pas lancé**, alors voici une **méthode alternative**.
 
-On va utiliser `crontab` en tapant : 
-```bash
-crontab -e
-```
-
-Puis, tout en bas du fichier édité, on va mettre la ligne : 
-```
-@reboot /home/pi/node-v9.3.0-linux-armv6l/bin/node /home/pi/assistant-plugins/index.js > /home/pi/assistant-plugins.log &
-```
-
-On enregistre avec `CTRL X`, suivi de O (pour Oui) ou Y (pour Yes) selon la langue.
-
-Puis on **redémarre**.
-
-On peut vérifier les logs en regardant le contenu du fichier `/home/pi/assistant-plugins.log`. Pour arrêter le programme on utilisera la commande `ps aux` afin de lister tous les processus, puis un `kill -9 PID` avec `PID` qui correspond à l'ID du processus `/home/pi/node-v9.3.0-linux-armv6l/bin/node`
