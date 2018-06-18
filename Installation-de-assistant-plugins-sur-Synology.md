@@ -42,7 +42,7 @@ Le prompt va changer de `Syno>` à `bash-4.3#`.
 On va maintenant devoir installer une version plus récente de `grep`. Pour cela : 
 ```bash
 cd /root/
-opkg install gcc make tar
+opkg install gcc make tar wget
 wget http://ftp.gnu.org/gnu/grep/grep-3.1.tar.xz
 tar xf grep-3.1.tar.xz
 rm -rf grep-3.1.tar.xz
