@@ -79,3 +79,7 @@ Pour les Syno, il semble qu'il faille bidouiller un peu plus pour que le program
 ### 9) J'ai un VPN et `assistant-freebox` ne fonctionne pas quand je l'active
 
 Si tu utilises un VPN, alors tu dois ajouter le paramètre `player_ip` comme expliqué dans [la documentation](https://aymkdn.github.io/assistant-plugins/?plugin=freebox#param-tre-player_ip-).
+
+### 10) "Action failure message: Account has not been used for over a month."
+
+Comme expliqué [dans ce sujet](https://github.com/Aymkdn/assistant-plugins/issues/111), il semblerait qu'installer l'application Pushbullet sur son téléphone soit suffisant pour éviter que Pushbullet désactive votre compte tous les mois pour inactivité.
