@@ -1,5 +1,8 @@
-Le programme ne fonctionne pas ? Alors, voici les problèmes les plus courants.   
-Et si malgré tout tu ne trouves pas la réponse, tu peux [ouvrir un issue](https://github.com/Aymkdn/assistant-plugins/issues).
+Le programme ne fonctionne pas ? Alors, voici les problèmes les plus courants.
+   
+**Et si malgré tout tu ne trouves pas la réponse**, tu peux [ouvrir un issue](https://github.com/Aymkdn/assistant-plugins/issues) et je t'aiderai.
+
+Tu peux aussi venir sur le tchat à cette adresse : https://gitter.im/assistant-plugins/Lobby
 
 ### 1) J'ai tout bien installé, mais ça ne fonctionne pas...
 
@@ -83,3 +86,7 @@ Si tu utilises un VPN, alors tu dois ajouter le paramètre `player_ip` comme exp
 ### 10) "Action failure message: Account has not been used for over a month."
 
 Comme expliqué [dans ce sujet](https://github.com/Aymkdn/assistant-plugins/issues/111), il semblerait qu'installer l'application Pushbullet sur son téléphone soit suffisant pour éviter que Pushbullet désactive votre compte tous les mois pour inactivité.
+
+### 11) La console retourne l'erreur : `code: ´ECONNRESET’, errno : ´ECONNRESET´`
+
+Si tu as l'anti-virus *Avast* d'installé, essaie de le supprimer car il semble être à l'origine de ce problème. Windows 10 intègre déjà un anti-virus gratuit et performant, aucun autre anti-virus n'est donc nécessaire.
