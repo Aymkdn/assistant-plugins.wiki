@@ -4,6 +4,20 @@ Le programme ne fonctionne pas ? Alors, voici les problèmes les plus courants.
 
 Tu peux aussi venir sur le tchat à cette adresse : https://gitter.im/assistant-plugins/Lobby
 
+## Sommaire
+ 
+1) [J'ai tout bien installé, mais ça ne fonctionne pas...](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#1-jai-tout-bien-install%C3%A9-mais-%C3%A7a-ne-fonctionne-pas) 
+2) [`[Error: Cannot find module 'request-promise-native'] code: 'MODULE_NOT_FOUND'`](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#2-error-cannot-find-module-request-promise-native-code-module_not_found)
+3) [La freebox s'éteint quand je lui passe une commande](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#3-la-freebox-s%C3%A9teint-quand-je-lui-passe-une-commande)
+4) [`Error: Server responded with a non-101 status: 401 Unauthorized`](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#4-error-server-responded-with-a-non-101-status-401-unauthorized)
+5) [Puis-je installer le programme sur mon téléphone Android ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#5-puis-je-installer-le-programme-sur-mon-t%C3%A9l%C3%A9phone-android-)
+6) [Puis-je installer le programme sur mon Freebox Server ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#6-puis-je-installer-le-programme-sur-mon-freebox-server-)
+7) [Est-ce que `assistant-freebox` fonctionne avec la Freebox 4k ?](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#7-est-ce-que-assistant-freebox-fonctionne-avec-la-freebox-4k-)
+8) [J'ai un Synology et le programme ne se relance pas au démarrage](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#8-jai-un-synology-et-le-programme-ne-se-relance-pas-au-d%C3%A9marrage)
+9) [J'ai un VPN et `assistant-freebox` ne fonctionne pas quand je l'active](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#9-jai-un-vpn-et-assistant-freebox-ne-fonctionne-pas-quand-je-lactive)
+10) ["Action failure message: Account has not been used for over a month."](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#10-action-failure-message-account-has-not-been-used-for-over-a-month)
+11) [La console retourne l'erreur : code: ´ECONNRESET’, errno : ´ECONNRESET´](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#11-la-console-retourne-lerreur--code-econnreset-errno--econnreset)
+
 ### 1) J'ai tout bien installé, mais ça ne fonctionne pas...
 
 Commence par regarder ce qu'indique ta console car les messages d'erreurs y seront indiqués. Par exemple, ci-dessous, tu peux voir que le plugin `assistant-notifier` n'a pas été configuré :
