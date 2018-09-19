@@ -9,4 +9,4 @@ Sommaine Questions Fréquentes :
 8) [J'ai un Synology et le programme ne se relance pas au démarrage](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#8-jai-un-synology-et-le-programme-ne-se-relance-pas-au-d%C3%A9marrage)
 9) [J'ai un VPN et `assistant-freebox` ne fonctionne pas quand je l'active](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#9-jai-un-vpn-et-assistant-freebox-ne-fonctionne-pas-quand-je-lactive)
 10) ["Action failure message: Account has not been used for over a month."](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#10-action-failure-message-account-has-not-been-used-for-over-a-month)
-11) [La console retourne l'erreur : code: ´ECONNRESET’, errno : ´ECONNRESET´](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#11-la-console-retourne-lerreur--code-econnreset-errno--econnreset)
+11) [La console retourne l'erreur : `code: ´ECONNRESET’, errno : ´ECONNRESET´`](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#11-la-console-retourne-lerreur--code-econnreset-errno--econnreset)
