@@ -103,4 +103,4 @@ Comme expliqué [dans ce sujet](https://github.com/Aymkdn/assistant-plugins/issu
 
 ### 11) La console retourne l'erreur : `code: ´ECONNRESET’, errno : ´ECONNRESET´`
 
-Si tu as l'anti-virus *Avast* d'installé, essaie de le supprimer car il semble être à l'origine de ce problème. Windows 10 intègre déjà un anti-virus gratuit et performant, aucun autre anti-virus n'est donc nécessaire.
+Si tu as l'anti-virus *Avast* d'installé, essaie de le supprimer car il semble être à l'origine de ce problème. Windows 10 intègre déjà un anti-virus gratuit et performant, aucun autre anti-virus n'est donc nécessaire ([source](https://www.phonandroid.com/meilleurs-antivirus-windows-defender-protege-aussi-bien-votre-pc-avast-ou-norton.html)).
