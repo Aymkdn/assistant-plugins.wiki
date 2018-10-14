@@ -2,8 +2,6 @@ Le programme ne fonctionne pas ? Alors, voici les problèmes les plus courants.
    
 **Et si malgré tout tu ne trouves pas la réponse**, tu peux [ouvrir un issue](https://github.com/Aymkdn/assistant-plugins/issues) et je t'aiderai.
 
-Tu peux aussi venir sur le tchat à cette adresse : https://gitter.im/assistant-plugins/Lobby
-
 ## Sommaire
  
 1) [J'ai tout bien installé, mais ça ne fonctionne pas...](https://github.com/Aymkdn/assistant-plugins/wiki/Questions-Fr%C3%A9quentes#1-jai-tout-bien-install%C3%A9-mais-%C3%A7a-ne-fonctionne-pas) 
