@@ -57,7 +57,7 @@ ln -s /opt/bin/grep /bin/grep
 On installe maintenant `nvm` : 
 ```bash
 cd /root/
-wget --no-check-certificate -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.8/install.sh | bash
+wget --no-check-certificate -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 ```
