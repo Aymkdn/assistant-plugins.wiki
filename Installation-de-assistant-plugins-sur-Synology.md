@@ -1,3 +1,7 @@
+### *Attention* : il existe maintenant [Node v8 qui est fourni en package pour Synology](https://www.synology.com/en-global/dsm/packages/Node_js_v8). Tentez d'abord d'installer celui-ci ! Si cela fonctionne, il suffit ensuite de [suivre l'installation classique](https://aymkdn.github.io/assistant-plugins/#-installation). Par contre, si cela ne fonctionne pas, ou que vous n'avez que le package v6 de disponible, alors vous pouvez tenter la procédure décrite ci-dessous.
+
+***
+
 Ce guide est expérimental puisque je ne possède pas de NAS, mais seulement un simulateur de DSM3615xs avec 
 **DSM 5.2-5644**. Je modifierai/améliorerai ce guide au fur et à mesure que j'aurai des retours des utilisateurs.
 
