@@ -160,7 +160,12 @@ S'assurer maintenant de bien activer les applets sur IFTTT pour les commandes so
 
 ### 8. Lancer le programme au démarrage
 
-Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond et qu'il se relance au démarrage : 
+Une fois que tout a été testé et que cela fonctionne, il est possible de passer le programme en tâche de fond et qu'il se relance au démarrage.
+
+L'interface du Synology permet de programmer le lancement de script au démarrage. Il faut utiliser **Task Scheduler** et entrer `node /root/assistant-plugins/index.js > /var/log/assistant-plugins.log &`: 
+![synology_scheduler](https://user-images.githubusercontent.com/45542956/49371083-8fd09780-f6f6-11e8-97d6-4456bec914e8.JPG)
+
+Si cela ne fonctionne pas après un redémarrage, ou si vous n'avez pas cette option dans votre interface, alors il faudra le faire en mode *console* en installant des packages :
 ```bash
 opkg install cron
 export VISUAL=nano; crontab -e
