@@ -171,7 +171,7 @@ opkg install cron
 export VISUAL=nano; crontab -e
 ```
 
-On entre alors dans le crontaboù on copie/colle la ligne ci-dessous : 
+On entre alors dans le crontab où on copie/colle la ligne ci-dessous : 
 > @reboot /opt/bin/node /root/assistant-plugins/index.js > /var/log/assistant-plugins.log &
 
 On enregistre puis on vérifie en tapant : 
