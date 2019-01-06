@@ -1,9 +1,9 @@
 Pour lancer un plugin avec une ligne de commande, il faut taper : 
 ```
-node assistant-cli.js CommandeÀÉxécuter
+node ./node_modules/assistant-plugin/assistant-cli.js CommandeÀÉxécuter
 ```
 
 Par exemple, pour utiliser `assistant-notifier` on tapera : 
 ```
-node assistant-cli.js "notifier_ceci est un message de test"
+node ./node_modules/assistant-plugin/assistant-cli.js "notifier_ceci est un message de test"
 ```
